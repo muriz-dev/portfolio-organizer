@@ -1,0 +1,45 @@
+# Papan Progress PDC-7
+
+Status task mengacu ke ID di [`plan.md`](./plan.md). Update setiap ada perubahan nyata; jangan
+mencentang tanpa link bukti.
+
+## Status task
+
+| ID | Task | Pemilik | Status | Link commit/PR | Blocker |
+|---|---|---|---|---|---|
+| T1 | Kontrak publik PDC-7 | Rizki | Belum | — | — |
+| T2 | Tabel `jobs` & inisialisasi | Rizki | Belum | — | — |
+| T3 | `manager.py` | Akbar | Belum | — | — |
+| T4 | `router.py` + registrasi | Arsya | Belum | — | — |
+| T5a | Test unit `manager.py` | Zuli | Belum | — | — |
+| T5b | Test endpoint & skenario job | Deni | Belum | — | — |
+| T6 | Integrasi & koordinasi pemakai | Arsya | Belum | — | — |
+| T7 | Bukti DoD & koordinasi Issue | Rizki | Belum | — | — |
+| T8 | PR akhir ke upstream | Rizki | Belum | — | — |
+| T9 | Refleksi individu | Semua | Belum | — | — |
+
+## Blocker / pertanyaan terbuka
+
+| Tanggal | Topik | Status | PIC | Tindak lanjut |
+|---|---|---|---|---|
+| 2026-12-22 | D-002 (teknik PDC §8) | On progress | Tim / dosen | Menunggu konfirmasi lanjutan |
+| 2026-12-22 | `docs/team/` belum di-commit & push ke branch `pdc-7` | Terbuka | Rizki | Commit & push agar dokumen tim terlihat di remote |
+
+## Checklist bukti DoD (Issue #13)
+
+| DoD | Bukti yang dibutuhkan | Status | Link komentar Issue |
+|---|---|---|---|
+| Tabel `jobs` lengkap | Output test / `PRAGMA table_info(jobs)` | Belum | — |
+| Manager dipakai modul lain | Log test import + integrasi | Belum | — |
+| `GET /jobs/{id}` status/progress/result/error | Screenshot/JSON per state | Belum | — |
+| Cancel menghentikan job | Screenshot/log status jadi `cancelled` | Belum | — |
+| Cleanup file sementara | Log/screenshot folder sebelum-sesudah | Belum | — |
+| Partial failure tetap `completed` | JSON `result` berisi error per-item | Belum | — |
+| 404 id tidak ada | Screenshot/output request | Belum | — |
+| Dipakai end-to-end PDC-2/PDC-6 | Link komentar/bukti bersama modul pemakai | Belum | — |
+
+## Log koordinasi
+
+| Tanggal | Topik | Hasil / aksi | PIC | Link |
+|---|---|---|---|---|
+| 2026-12-22 | Setup repo & branch `pdc-7` | Branch `pdc-7` di-push ke remote fork; branch protection aktif: wajib PR + minimal 1 approval | Rizki | — |

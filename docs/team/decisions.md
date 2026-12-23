@@ -1,0 +1,154 @@
+# Log Keputusan Tim — PDC-7
+
+Catat keputusan internal tim di sini supaya tidak lupa dan gampang ditelusuri. Format singkat:
+tanggal, topik, status, keputusan/alasan, link bukti (issue/komentar/PR).
+
+## D-001 — Model kolaborasi fork
+
+- **Tanggal**: 2026-12-22
+- **Status**: Diterima — dosen membolehkan model fork tim + collaborators
+- **Keputusan**: Memakai satu fork tim (`muriz-dev/portfolio-organizer`) sebagai repo
+  integration bersama:
+  1. Keempat anggota lain ditambahkan sebagai collaborator di fork tim (punya akses push ke
+     branch di fork).
+  2. Branch `pdc-7` di fork tim jadi integration branch.
+  3. Tiap anggota kerja di sub-branch masing-masing (mis. `pdc-7/job-manager`, `pdc-7/router`)
+     lalu buka PR internal ke branch `pdc-7` di fork tim untuk review teman.
+  4. Setelah semua sub-branch merged, satu PR akhir dari `muriz-dev:portfolio-organizer:pdc-7`
+     ke `drestanto/portfolio-organizer:main` dengan judul `[PDC-7] ...` dan body `Closes #13`.
+- **Alasan**: satu modul dinilai lewat satu PR; fork tim dengan collaborators lebih sederhana
+  daripada dua lapis PR, tetap tanpa push langsung ke repo utama.
+- **Bukti**: konfirmasi dosen diterima; bukti eksplisit tidak diperlukan.
+
+## D-002 — Teknik PDC wajib §8 untuk PDC-7
+
+- **Tanggal**: 2026-12-22
+- **Status**: Sedang diproses — menunggu konfirmasi lanjutan (akan dikonfirmasi lain waktu)
+- **Latar belakang**: SPEC §8 mewajibkan 4 teknik PDC (process pool/data parallelism, single
+  machine, FTS5 indexing, single-writer + WAL). PDC-7 adalah infrastruktur job/antrean; tidak
+  jelas apakah process pool dan FTS5 harus diterapkan di modul ini atau cukup teknik yang
+  relevan.
+- **Draft komentar untuk Issue #13**:
+
+> Selamat siang Pak/Bu, kami dari Kelompok 7 (PDC-7 — Job & Progress Infrastruktur). Di
+> SPEC.md §8 ada 4 teknik PDC wajib: process pool/data parallelism, single machine, FTS5
+> indexing, dan single-writer + WAL mode di SQLite. Untuk modul PDC-7 yang merupakan
+> infrastruktur job/antrean (bukan ingest/render media atau search), bagaimana arahan
+> penerapan keempat teknik ini? Apakah cukup kami terapkan dan dokumentasikan teknik yang
+> relevan (single-writer + WAL mode, single machine) beserta alasan kenapa process pool/FTS5
+> tidak menjadi bagian modul ini, atau ada hal lain yang perlu kami terapkan? Terima kasih.
+
+## D-003 — Isolasi tabel `jobs`
+
+- **Tanggal**: 2026-12-22
+- **Status**: Diterima
+- **Keputusan**: Tabel `jobs` diinisialisasi dan dimiliki penuh oleh modul `app/jobs/`
+  (`CREATE TABLE IF NOT EXISTS ...`), terisolasi supaya tidak bentrok dan tidak menunggu
+  perubahan dari kelompok lain. `app/models/schema.sql` milik PDC-1 **tidak diubah**.
+- **Alasan**: menghindari konflik lintas modul dan ketergantungan pada timeline PDC-1;
+  `app/jobs/` sudah memuat DDL-nya sendiri sesuai Issue #13.
+
+## D-004 — Parameter `message` pada `update_progress` diabaikan
+
+- **Tanggal**: 2026-12-22
+- **Status**: Diterima
+- **Keputusan**: `update_progress(job_id, percent, message=None)` tetap menerima parameter
+  `message` agar signature sesuai Issue, tetapi nilainya tidak disimpan. Tabel `jobs` tidak
+  punya kolom `message` dan DoD tidak memintanya.
+- **Alasan**: menjaga skema tetap sesuai kontrak Issue; menghindari kolom tambahan yang tidak
+  diperlukan.
+
+## D-005 — Cancel untuk `job_id` tidak dikenal → 404
+
+- **Tanggal**: 2026-12-22
+- **Status**: Diterima
+- **Keputusan**: `GET /jobs/{job_id}` dan `POST /jobs/{job_id}/cancel` untuk `job_id` yang
+  tidak ada sama-sama membalas **404** dengan format error standar (`code: JOB_NOT_FOUND`),
+  bukan 200 dan bukan 500. `request_cancel` di manager melempar `KeyError` untuk id tak dikenal,
+  router memetakannya ke 404.
+- **Alasan**: id yang tidak dikenali memang bukan job yang valid; konsisten dengan DoD
+  "404 yang jelas untuk job_id yang tidak ada".
+
+## D-006 — Cleanup file sementara oleh modul pemanggil
+
+- **Tanggal**: 2026-12-22
+- **Status**: Diterima
+- **Keputusan**: Modul pemanggil (PDC-2, PDC-6, PDC-8, PDC-9) memiliki dan bertanggung jawab
+  membersihkan file sementaranya. PDC-7 tidak melacak path temp. Worker mengecek
+  `is_cancel_requested(job_id)` berkala; kalau `true`, berhenti, membersihkan file yang sudah
+  dibuat (mis. di blok `finally`/cleanup-nya sendiri), lalu memanggil `mark_cancelled(job_id)`.
+- **Alasan**: PDC-7 generik tidak tahu struktur folder temp tiap modul; sesuai Issue
+  ("koordinasi dengan modul pemanggil untuk cleanup di tempat yang tepat") tanpa API tambahan.
+
+## D-007 — Bentuk JSON final & field `GET /jobs/{id}`
+
+- **Tanggal**: 2026-12-22
+- **Status**: Diterima
+- **Keputusan**: Response `GET /jobs/{id}` selalu berisi `id`, `type`, `status`, `progress`
+  (0–100), `result`, `error`, `cancel_requested` (bool), `created_at`.
+  - `result` = `null` kecuali status `completed`; objek bebas milik modul pemanggil (PDC-7
+    menyimpan JSON opaque). Untuk partial failure, status tetap `completed` dan daftar error
+    per-item ada di dalam `result` (mis. `result.errors`).
+  - `error` = `null` kecuali status `failed`; format `{"code", "message", "details"}`.
+  - `message` dari `update_progress` tidak dikembalikan (diabaikan, D-004).
+- **Alasan**: konsisten dengan fungsi `get_job()` dan DoD (status, progress, hasil/error sesuai
+  state), tanpa menambah kontrak yang tidak diminta Issue.
+
+## D-008 — Idempotensi cancel & job terminal
+
+- **Tanggal**: 2026-12-22
+- **Status**: Diterima
+- **Keputusan**:
+  - Cancel berulang pada job aktif: flag tetap 1, balas 200
+    `{"status": "cancel_requested"}` (idempoten).
+  - Job sudah terminal (`completed`/`failed`/`cancelled`): tidak ada perubahan
+    state/progress/result/error maupun flag; balas 200
+    `{"status": "job_already_finished", "job_status": "<status>"}` (bukan error/409).
+  - Cancel id tak dikenal tetap 404 (D-005).
+- **Alasan**: cancel adalah aksi idempoten dan aman dipanggil berulang; job terminal tidak boleh
+  diubah statusnya.
+
+## D-009 — Konvensi `job_type`
+
+- **Tanggal**: 2026-12-22
+- **Status**: Diterima
+- **Keputusan**: lowercase snake_case. Tipe awal: `media_import` (PDC-2), `pdf_export`
+  (PDC-6), `package_export` (PDC-8), `package_import` (PDC-9). Disimpan apa adanya tanpa
+  validasi daftar tertutup; tipe baru diumumkan di Issue #13 dan dicatat di
+  `module-contract.md`.
+- **Alasan**: konsisten lintas modul pemakai, tetapi tetap fleksibel untuk kebutuhan baru.
+
+## D-010 — Registrasi router di `app/main.py`
+
+- **Tanggal**: 2026-12-22
+- **Status**: Diterima
+- **Keputusan**: `app/jobs/router.py` mendefinisikan
+  `router = APIRouter(prefix="/jobs", tags=["jobs"])`. Di `app/main.py` tambah 2 baris:
+  `from app.jobs.router import router as jobs_router` dan `app.include_router(jobs_router)`.
+  Dikerjakan di sub-branch pemilik T4 (Arsya) dan diumumkan di Issue #13; hanya menyentuh
+  baris router jobs, tanpa mengubah router modul lain.
+- **Alasan**: `app/main.py` memang tempat registrasi router modul (komentar TODO di file itu);
+  perubahan minimal untuk menghindari konflik dengan kelompok lain.
+
+## D-011 — Tata kelola tim & repo
+
+- **Tanggal**: 2026-12-22
+- **Status**: Diterima
+- **Keputusan**:
+  - Semua anggota diundang sebagai collaborator di fork tim; branch integrasi `pdc-7`.
+  - Branch protection `pdc-7`: **wajib PR + minimal 1 approval**.
+  - Koordinator internal: **M. Akbar Al Ghazali**; PIC PR akhir: **Muhamad Rizki**.
+  - Update rutin tim lewat **group WhatsApp**, ringkas dan cepat dibaca.
+  - Pemetaan pemilik task di `plan.md` disetujui (dapat ditinjau ulang).
+  - Tanggal milestone internal dikosongkan; hanya deadline resmi (7 Jan 2027, 23:59 WIB) dan
+    reminder yang dicatat.
+  - Kontrak PDC-7 dibagikan & dikonfirmasi ke PDC-2/6/8/9 oleh **Muhammad Arsya Nurafi**;
+    Arsya juga mencatat PIC tiap modul pemakai dan menjadwalkan cek integrasi.
+  - Refleksi individu ditulis dulu sebagai draft di `docs/team/reflections/`, lalu diposting.
+  - `docs/api/` tetap milik PDC-11; PDC-7 hanya memasok contoh endpoint (T7).
+  - Kode kelas: **DisC1**.
+
+## Pertanyaan teknis terbuka
+
+Tidak ada pertanyaan teknis terbuka. Yang masih menunggu: konfirmasi lanjutan D-002 (teknik
+PDC §8, sedang diproses).
