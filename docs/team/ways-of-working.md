@@ -45,8 +45,10 @@ Model yang disetujui dosen: **satu fork tim + collaborators** (detail di `decisi
 
 - Repo kerja bersama: `https://github.com/muriz-dev/portfolio-organizer` (fork tim).
 - Semua anggota sudah diundang sebagai collaborator fork tim.
-- Branch integration: `pdc-7` (ada di remote fork); branch protection aktif — **wajib PR +
-  minimal 1 approval**.
+- Branch integration: `pdc-7` (ada di remote fork).
+- Branch protection `pdc-7` dan `main`: **wajib PR + minimal 1 approval**, force-push dan
+  deletion dilarang (`enforce_admins: false`, sehingga owner tetap bisa sinkronisasi `main`
+  dengan upstream).
 - Sub-branch per anggota/tugas: `pdc-7/<nama-tugas>`, mis. `pdc-7/job-manager`.
 - Sub-branch di-PR ke `pdc-7` di fork tim untuk review internal; setelah merged semua,
   branch `pdc-7` jadi satu PR akhir ke upstream:

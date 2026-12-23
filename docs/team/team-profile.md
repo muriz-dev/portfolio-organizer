@@ -34,7 +34,8 @@
 - Koordinator internal: **M. Akbar Al Ghazali** ([@GhazaliPHLX](https://github.com/GhazaliPHLX)).
 - Aturan review PR internal: minimal **1 approve anggota lain** (bukan penulis) sebelum merge
   ke `pdc-7`.
-- Branch protection `pdc-7`: **wajib PR + minimal 1 approval** (aktif dan terverifikasi).
+- Branch protection `pdc-7` dan `main`: **wajib PR + minimal 1 approval**, force-push dan
+  penghapusan branch dilarang (aktif dan terverifikasi; `enforce_admins: false`).
 - PIC PR akhir ke upstream: **Muhamad Rizki** ([@muriz-dev](https://github.com/muriz-dev)).
 - Kontak koordinasi dengan modul pemakai (PDC-2, PDC-6, PDC-8, PDC-9):
   **Muhammad Arsya Nurafi** ([@arsya2405](https://github.com/arsya2405)).
@@ -68,6 +69,9 @@ Model yang disetujui dosen (lihat `decisions.md` D-001):
   diundang sebagai **collaborator** di fork tim.
 - Branch integrasi: `pdc-7` (sudah di-push ke remote fork), dengan branch protection
   **wajib PR + minimal 1 approval** (aktif dan terverifikasi).
+- `main` di fork juga diproteksi dengan aturan sama (wajib PR + minimal 1 approval, force-push
+  dan deletion dilarang) agar mirror upstream aman; owner tetap bisa sinkronisasi karena
+  `enforce_admins: false`.
 - Tiap anggota kerja di sub-branch (`pdc-7/<tugas>`) di fork tim, lalu PR internal ke `pdc-7`
   untuk review teman.
 - Setelah semua bagian merged, satu PR akhir dibuka dari `muriz-dev:portfolio-organizer:pdc-7`

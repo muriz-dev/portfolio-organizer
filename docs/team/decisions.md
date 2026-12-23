@@ -136,7 +136,9 @@ tanggal, topik, status, keputusan/alasan, link bukti (issue/komentar/PR).
 - **Status**: Diterima
 - **Keputusan**:
   - Semua anggota diundang sebagai collaborator di fork tim; branch integrasi `pdc-7`.
-  - Branch protection `pdc-7`: **wajib PR + minimal 1 approval**.
+  - Branch protection `pdc-7` dan `main`: **wajib PR + minimal 1 approval**, force-push dan
+    penghapusan branch dilarang (`enforce_admins: false` agar owner bisa sinkronisasi `main`
+    dengan upstream).
   - Koordinator internal: **M. Akbar Al Ghazali**; PIC PR akhir: **Muhamad Rizki**.
   - Update rutin tim lewat **group WhatsApp**, ringkas dan cepat dibaca.
   - Pemetaan pemilik task di `plan.md` disetujui (dapat ditinjau ulang).
