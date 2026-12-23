@@ -39,14 +39,12 @@ Kalau isi dokumen internal bertentangan dengan sumber resmi, **sumber resmi yang
 
 Sudah beres: semua anggota collaborator di fork tim; branch `pdc-7` ada di remote fork; branch
 protection aktif (wajib PR + minimal 1 approval); role/koordinator/check-in/kontrak teknis
-sudah dicatat.
+sudah dicatat; `docs/team/` sudah di-commit dan di-push ke `pdc-7`.
 
 Yang masih perlu dilengkapi:
 
 1. **D-002 masih on progress** — pertanyaan teknik PDC §8 menunggu konfirmasi lanjutan.
-2. **`docs/team/` belum di-commit & di-push** ke branch `pdc-7` agar dokumen tim terlihat di
-   remote.
-3. **Data operasional** — status task/link commit/PR, blocker, bukti DoD, log koordinasi
+2. **Data operasional** — status task/link commit/PR, blocker, bukti DoD, log koordinasi
    (di `progress.md`), dan isi refleksi individu diisi selama/akhir pengerjaan.
 
 ## Cara update dokumen ini

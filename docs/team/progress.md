@@ -23,7 +23,6 @@ mencentang tanpa link bukti.
 | Tanggal | Topik | Status | PIC | Tindak lanjut |
 |---|---|---|---|---|
 | 2026-12-22 | D-002 (teknik PDC §8) | On progress | Tim / dosen | Menunggu konfirmasi lanjutan |
-| 2026-12-22 | `docs/team/` belum di-commit & push ke branch `pdc-7` | Terbuka | Rizki | Commit & push agar dokumen tim terlihat di remote |
 
 ## Checklist bukti DoD (Issue #13)
 
@@ -43,3 +42,4 @@ mencentang tanpa link bukti.
 | Tanggal | Topik | Hasil / aksi | PIC | Link |
 |---|---|---|---|---|
 | 2026-12-22 | Setup repo & branch `pdc-7` | Branch `pdc-7` di-push ke remote fork; branch protection aktif: wajib PR + minimal 1 approval | Rizki | — |
+| 2026-12-22 | Dokumentasi tim | `docs/team/` di-commit dan di-push ke branch `pdc-7` (commit `7fc9d41`) | Rizki | — |
