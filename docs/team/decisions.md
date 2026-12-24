@@ -164,6 +164,26 @@ tanggal, topik, status, keputusan/alasan, link bukti (issue/komentar/PR).
   integrasi, yang berarti membuat ulang branch protection dan mengubah alur PR yang sudah
   disepakati dosen.
 
+## D-013 — Update status task di docs ikut di PR task
+
+- **Tanggal**: 2026-12-24
+- **Status**: Diterima
+- **Keputusan**:
+  - Perubahan status task di `plan.md`/`progress.md` beserta baris log koordinasi dikerjakan
+    sekaligus di PR implementasi task yang bersangkutan, bukan lewat PR dokumentasi terpisah.
+  - Baris status merujuk ke PR (`PR #N`) dan commit implementasi; merge commit SHA opsional,
+    tidak perlu dikejar setelah merge.
+  - PR dokumentasi yang terlanjur dibuka (mis. PR #3 untuk T3) boleh di-merge sebagai
+    transisi; konvensi ini berlaku untuk task berikutnya.
+  - Semua perubahan ke `pdc-7` tetap lewat PR + minimal 1 approval (D-011). Kemampuan owner
+    mem-bypass proteksi (`enforce_admins: false`) dan force-push bukan jalur kerja normal;
+    collaborator role `write` tidak bisa push langsung maupun force-push ke `pdc-7`
+    (`allow_force_pushes: false`).
+- **Alasan**: PR task jadi atomik (kode + status + bukti dalam satu siklus review), tidak
+  perlu PR dokumentasi terpisah yang menambah approval, dan tidak bergantung pada akses
+  admin. Konflik kecil di `plan.md`/`progress.md` cukup dihindari dengan hanya menyentuh
+  baris task sendiri dan append satu baris di log koordinasi.
+
 ## Pertanyaan teknis terbuka
 
 Tidak ada pertanyaan teknis terbuka. Yang masih menunggu: konfirmasi lanjutan D-002 (teknik

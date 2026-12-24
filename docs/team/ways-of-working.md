@@ -59,6 +59,12 @@ Model yang disetujui dosen: **satu fork tim + collaborators** (detail di `decisi
     --title "[PDC-7] Job & Progress Infrastruktur" --body "Closes #13"
   ```
 - Commit: `[PDC-7] <ringkasan perubahan>`.
+- Update status task di `plan.md`/`progress.md` + baris log koordinasi ikut di PR
+  implementasi task yang sama; tidak perlu PR dokumentasi terpisah (D-013). Cukup rujuk
+  `PR #N` + commit implementasi (merge SHA opsional).
+- `enforce_admins: false` hanya untuk sinkronisasi `main` oleh owner; jalur normal semua
+  perubahan ke `pdc-7` tetap PR + approval. Push langsung atau force-push oleh admin bukan
+  jalur kerja tim, dan collaborator role `write` tidak bisa melakukannya.
 - Sync dengan upstream sebelum membuka/meng-update PR akhir: `git fetch upstream` lalu
   `git merge upstream/main` (atau rebase) di `pdc-7`.
 - Bila push ditolak karena upstream berubah: `git fetch upstream` → `git rebase upstream/main`
