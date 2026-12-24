@@ -8,7 +8,7 @@ mencentang tanpa link bukti.
 | ID | Task | Pemilik | Status | Link commit/PR | Blocker |
 |---|---|---|---|---|---|
 | T1 | Kontrak publik PDC-7 | Rizki | Selesai | `7fc9d41` (`module-contract.md`) | — |
-| T2 | Tabel `jobs` & inisialisasi | Rizki | Selesai — PR `pdc-7-jobs-table` menunggu review | `75ef57f` (`app/jobs/schema.py`) | — |
+| T2 | Tabel `jobs` & inisialisasi | Rizki | Selesai — merged di `pdc-7` via PR #1 | `75ef57f` (`app/jobs/schema.py`), merge `73d8bd1` | — |
 | T3 | `manager.py` | Akbar | Belum | — | — |
 | T4 | `router.py` + registrasi | Arsya | Belum | — | — |
 | T5a | Test unit `manager.py` | Zuli | Belum | — | — |
@@ -45,3 +45,4 @@ mencentang tanpa link bukti.
 | 2026-12-22 | Dokumentasi tim | `docs/team/` di-commit dan di-push ke branch `pdc-7` (commit `7fc9d41`) | Rizki | — |
 | 2026-12-22 | Branch protection `main` | `main` di fork diproteksi: wajib PR + minimal 1 approval, force-push/hapus branch dilarang | Rizki | — |
 | 2026-12-24 | T1 & T2 | T1 ditandai selesai (`7fc9d41`); T2 implementasi DDL `jobs` + `init_jobs_table()` di `app/jobs/schema.py` (`75ef57f`), sub-branch `pdc-7-jobs-table` (sesuai D-012; git menolak branch `pdc-7/...` saat `pdc-7` ada) | Rizki | — |
+| 2026-12-24 | T2 merged | PR #1 (`[PDC-7] T2: jobs table DDL and init helper`) di-approve GhazaliPHLX lalu di-merge ke `pdc-7` (`73d8bd1`) | Rizki | https://github.com/muriz-dev/portfolio-organizer/pull/1 |
