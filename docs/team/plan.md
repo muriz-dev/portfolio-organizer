@@ -31,8 +31,8 @@ tanggal resmi dan reminder:
 
 | ID | Deliverable | Detail | Dependency | Pemilik | Status |
 |---|---|---|---|---|---|
-| T1 | Kontrak publik PDC-7 | Isi `module-contract.md`: fungsi manager, endpoint, state machine, aturan cancel & cleanup, bentuk result/error | — | Muhamad Rizki | Belum |
-| T2 | Tabel `jobs` & inisialisasi | Semua kolom dari Issue; inisialisasi terisolasi di modul `app/jobs/` (tidak mengubah `schema.sql` milik PDC-1, tidak menunggu PDC-1 — D-003) | T1 | Muhamad Rizki | Belum |
+| T1 | Kontrak publik PDC-7 | Isi `module-contract.md`: fungsi manager, endpoint, state machine, aturan cancel & cleanup, bentuk result/error | — | Muhamad Rizki | Selesai (`7fc9d41`) |
+| T2 | Tabel `jobs` & inisialisasi | Semua kolom dari Issue; inisialisasi terisolasi di modul `app/jobs/` (tidak mengubah `schema.sql` milik PDC-1, tidak menunggu PDC-1 — D-003) | T1 | Muhamad Rizki | Selesai — PR `pdc-7-jobs-table` menunggu review (`75ef57f`) |
 | T3 | Implementasi `manager.py` | `create_job`, `update_progress`, `mark_completed`, `mark_failed`, `mark_cancelled`, `get_job`, `request_cancel`, `is_cancel_requested`; SQL tersembunyi; serialisasi JSON; `message` diabaikan (D-004) | T2 | M. Akbar Al Ghazali | Belum |
 | T4 | `router.py` + registrasi | `GET /jobs/{job_id}`, `POST /jobs/{job_id}/cancel`, mapping 404, daftarkan router di `app/main.py` | T3 | Muhammad Arsya Nurafi | Belum |
 | T5a | Test unit `manager.py` | State transition, parsing JSON, `mark_failed`/`mark_cancelled`, `KeyError`, idempotensi | T3 | Zuli Priadi | Belum |

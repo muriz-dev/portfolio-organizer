@@ -7,8 +7,8 @@ mencentang tanpa link bukti.
 
 | ID | Task | Pemilik | Status | Link commit/PR | Blocker |
 |---|---|---|---|---|---|
-| T1 | Kontrak publik PDC-7 | Rizki | Belum | — | — |
-| T2 | Tabel `jobs` & inisialisasi | Rizki | Belum | — | — |
+| T1 | Kontrak publik PDC-7 | Rizki | Selesai | `7fc9d41` (`module-contract.md`) | — |
+| T2 | Tabel `jobs` & inisialisasi | Rizki | Selesai — PR `pdc-7-jobs-table` menunggu review | `75ef57f` (`app/jobs/schema.py`) | — |
 | T3 | `manager.py` | Akbar | Belum | — | — |
 | T4 | `router.py` + registrasi | Arsya | Belum | — | — |
 | T5a | Test unit `manager.py` | Zuli | Belum | — | — |
@@ -44,3 +44,4 @@ mencentang tanpa link bukti.
 | 2026-12-22 | Setup repo & branch `pdc-7` | Branch `pdc-7` di-push ke remote fork; branch protection aktif: wajib PR + minimal 1 approval | Rizki | — |
 | 2026-12-22 | Dokumentasi tim | `docs/team/` di-commit dan di-push ke branch `pdc-7` (commit `7fc9d41`) | Rizki | — |
 | 2026-12-22 | Branch protection `main` | `main` di fork diproteksi: wajib PR + minimal 1 approval, force-push/hapus branch dilarang | Rizki | — |
+| 2026-12-24 | T1 & T2 | T1 ditandai selesai (`7fc9d41`); T2 implementasi DDL `jobs` + `init_jobs_table()` di `app/jobs/schema.py` (`75ef57f`), sub-branch `pdc-7-jobs-table` (dipakai karena git menolak branch `pdc-7/...` saat `pdc-7` ada) | Rizki | — |
