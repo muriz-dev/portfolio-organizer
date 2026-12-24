@@ -44,4 +44,4 @@ mencentang tanpa link bukti.
 | 2026-12-22 | Setup repo & branch `pdc-7` | Branch `pdc-7` di-push ke remote fork; branch protection aktif: wajib PR + minimal 1 approval | Rizki | — |
 | 2026-12-22 | Dokumentasi tim | `docs/team/` di-commit dan di-push ke branch `pdc-7` (commit `7fc9d41`) | Rizki | — |
 | 2026-12-22 | Branch protection `main` | `main` di fork diproteksi: wajib PR + minimal 1 approval, force-push/hapus branch dilarang | Rizki | — |
-| 2026-12-24 | T1 & T2 | T1 ditandai selesai (`7fc9d41`); T2 implementasi DDL `jobs` + `init_jobs_table()` di `app/jobs/schema.py` (`75ef57f`), sub-branch `pdc-7-jobs-table` (dipakai karena git menolak branch `pdc-7/...` saat `pdc-7` ada) | Rizki | — |
+| 2026-12-24 | T1 & T2 | T1 ditandai selesai (`7fc9d41`); T2 implementasi DDL `jobs` + `init_jobs_table()` di `app/jobs/schema.py` (`75ef57f`), sub-branch `pdc-7-jobs-table` (sesuai D-012; git menolak branch `pdc-7/...` saat `pdc-7` ada) | Rizki | — |

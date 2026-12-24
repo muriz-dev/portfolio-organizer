@@ -72,7 +72,7 @@ Model yang disetujui dosen (lihat `decisions.md` D-001):
 - `main` di fork juga diproteksi dengan aturan sama (wajib PR + minimal 1 approval, force-push
   dan deletion dilarang) agar mirror upstream aman; owner tetap bisa sinkronisasi karena
   `enforce_admins: false`.
-- Tiap anggota kerja di sub-branch (`pdc-7/<tugas>`) di fork tim, lalu PR internal ke `pdc-7`
+- Tiap anggota kerja di sub-branch (`pdc-7-<tugas>`) di fork tim, lalu PR internal ke `pdc-7`
   untuk review teman.
 - Setelah semua bagian merged, satu PR akhir dibuka dari `muriz-dev:portfolio-organizer:pdc-7`
   ke `drestanto/portfolio-organizer:main` dengan `Closes #13`.

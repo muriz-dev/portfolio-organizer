@@ -13,6 +13,7 @@ tanggal, topik, status, keputusan/alasan, link bukti (issue/komentar/PR).
      branch di fork).
   2. Branch `pdc-7` di fork tim jadi integration branch.
   3. Tiap anggota kerja di sub-branch masing-masing (mis. `pdc-7/job-manager`, `pdc-7/router`)
+     — konvensi nama diubah oleh D-012 menjadi `pdc-7-<nama-tugas>`
      lalu buka PR internal ke branch `pdc-7` di fork tim untuk review teman.
   4. Setelah semua sub-branch merged, satu PR akhir dari `muriz-dev:portfolio-organizer:pdc-7`
      ke `drestanto/portfolio-organizer:main` dengan judul `[PDC-7] ...` dan body `Closes #13`.
@@ -149,6 +150,19 @@ tanggal, topik, status, keputusan/alasan, link bukti (issue/komentar/PR).
   - Refleksi individu ditulis dulu sebagai draft di `docs/team/reflections/`, lalu diposting.
   - `docs/api/` tetap milik PDC-11; PDC-7 hanya memasok contoh endpoint (T7).
   - Kode kelas: **DisC1**.
+
+## D-012 — Konvensi nama sub-branch `pdc-7-<nama-tugas>`
+
+- **Tanggal**: 2026-12-24
+- **Status**: Diterima — mengganti konvensi `pdc-7/<nama-tugas>` di D-001
+- **Keputusan**: Sub-branch per tugas memakai prefiks tanpa slash, yaitu `pdc-7-<nama-tugas>`
+  (mis. `pdc-7-job-manager`, `pdc-7-router`, `pdc-7-jobs-table`). Branch integrasi tetap
+  `pdc-7`; branch protection dan alur PR internal ke `pdc-7` tidak berubah.
+- **Alasan**: git menolak pembuatan ref `refs/heads/pdc-7/<nama-tugas>` selama
+  `refs/heads/pdc-7` ada (D/F conflict: nama ref tidak boleh sekaligus menjadi file dan
+  direktori). Bentuk `pdc-7/<nama-tugas>` hanya bisa dipakai dengan mengganti nama branch
+  integrasi, yang berarti membuat ulang branch protection dan mengubah alur PR yang sudah
+  disepakati dosen.
 
 ## Pertanyaan teknis terbuka
 

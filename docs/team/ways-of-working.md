@@ -49,7 +49,8 @@ Model yang disetujui dosen: **satu fork tim + collaborators** (detail di `decisi
 - Branch protection `pdc-7` dan `main`: **wajib PR + minimal 1 approval**, force-push dan
   deletion dilarang (`enforce_admins: false`, sehingga owner tetap bisa sinkronisasi `main`
   dengan upstream).
-- Sub-branch per anggota/tugas: `pdc-7/<nama-tugas>`, mis. `pdc-7/job-manager`.
+- Sub-branch per anggota/tugas: `pdc-7-<nama-tugas>`, mis. `pdc-7-job-manager` (lihat
+  `decisions.md` D-012; bentuk `pdc-7/<nama-tugas>` tidak bisa dipakai selama branch `pdc-7` ada).
 - Sub-branch di-PR ke `pdc-7` di fork tim untuk review internal; setelah merged semua,
   branch `pdc-7` jadi satu PR akhir ke upstream:
   ```bash
