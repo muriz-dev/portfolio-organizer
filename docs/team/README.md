@@ -19,6 +19,7 @@ Kalau isi dokumen internal bertentangan dengan sumber resmi, **sumber resmi yang
 | [`team-profile.md`](./team-profile.md) | Identitas tim, anggota, link repo/issue, model kolaborasi | Terisi |
 | [`ways-of-working.md`](./ways-of-working.md) | Alur kerja harian, konvensi git, PR, review, koordinasi | Terisi |
 | [`definition-of-done.md`](./definition-of-done.md) | Checklist DoD resmi + checklist umum + bukti | Terisi |
+| [`dod-evidence.md`](./dod-evidence.md) | Kerangka perintah & placeholder bukti tiap poin DoD (T7) | Kerangka siap; output diisi setelah T4–T6 |
 | [`plan.md`](./plan.md) | Task breakdown per komponen + milestone M0–M6 | Pemilik disetujui; tanggal milestone dikosongkan + deadline/reminder |
 | [`progress.md`](./progress.md) | Papan status, blocker, checklist bukti DoD, log koordinasi | Diisi saat kerja |
 | [`module-contract.md`](./module-contract.md) | Kontrak publik PDC-7 untuk modul pemakai | Disepakati tim |
