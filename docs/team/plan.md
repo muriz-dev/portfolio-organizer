@@ -56,5 +56,6 @@ tanggal resmi dan reminder:
   dicatat.
 - Setup repo terverifikasi: branch `pdc-7` ada di remote fork dengan branch protection aktif
   (wajib PR + minimal 1 approval).
-- Pertanyaan teknik PDC §8 untuk PDC-7 sedang diproses (D-002).
+- Pertanyaan teknik PDC §8 untuk PDC-7 sudah terjawab (D-002): terapkan teknik yang relevan —
+  single machine + single-writer/WAL; process pool dan FTS5 tidak relevan untuk modul ini.
 - `docs/api/` milik PDC-11; PDC-7 hanya memasok contoh endpoint lewat T7.

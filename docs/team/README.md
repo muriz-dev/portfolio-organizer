@@ -23,7 +23,7 @@ Kalau isi dokumen internal bertentangan dengan sumber resmi, **sumber resmi yang
 | [`plan.md`](./plan.md) | Task breakdown per komponen + milestone M0–M6 | Pemilik disetujui; tanggal milestone dikosongkan + deadline/reminder |
 | [`progress.md`](./progress.md) | Papan status, blocker, checklist bukti DoD, log koordinasi | Diisi saat kerja |
 | [`module-contract.md`](./module-contract.md) | Kontrak publik PDC-7 untuk modul pemakai | Disepakati tim |
-| [`decisions.md`](./decisions.md) | Log keputusan tim | D-001 selesai; D-002 on progress; D-003–D-013 diterima |
+| [`decisions.md`](./decisions.md) | Log keputusan tim | D-001–D-013 diterima |
 | [`reflections/`](./reflections/) | Template/draft refleksi individu tiap anggota | Draft siap, isi nanti |
 
 ## Identitas singkat
@@ -44,7 +44,9 @@ sudah dicatat; `docs/team/` sudah di-commit dan di-push ke `pdc-7`.
 
 Yang masih perlu dilengkapi:
 
-1. **D-002 masih on progress** — pertanyaan teknik PDC §8 menunggu konfirmasi lanjutan.
+1. **D-002 sudah diputuskan** — PDC-7 menerapkan teknik PDC §8 yang relevan (single machine,
+   single-writer + WAL); process pool dan FTS5 tidak relevan untuk modul ini (lihat
+   `decisions.md`).
 2. **Data operasional** — status task/link commit/PR, blocker, bukti DoD, log koordinasi
    (di `progress.md`), dan isi refleksi individu diisi selama/akhir pengerjaan.
 

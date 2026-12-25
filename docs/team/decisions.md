@@ -23,21 +23,32 @@ tanggal, topik, status, keputusan/alasan, link bukti (issue/komentar/PR).
 
 ## D-002 — Teknik PDC wajib §8 untuk PDC-7
 
-- **Tanggal**: 2026-12-22
-- **Status**: Sedang diproses — menunggu konfirmasi lanjutan (akan dikonfirmasi lain waktu)
+- **Tanggal**: 2026-12-22, diputuskan 2026-12-25
+- **Status**: Diterima — 4 teknik PDC §8 berlaku untuk semua kelompok, tetapi tiap kelompok
+  cukup menerapkan teknik yang relevan (kelompok yang tidak menerapkan teknik apa pun pun
+  diperbolehkan). PDC-7 memilih teknik yang relevan saja.
 - **Latar belakang**: SPEC §8 mewajibkan 4 teknik PDC (process pool/data parallelism, single
   machine, FTS5 indexing, single-writer + WAL). PDC-7 adalah infrastruktur job/antrean; tidak
   jelas apakah process pool dan FTS5 harus diterapkan di modul ini atau cukup teknik yang
   relevan.
-- **Draft komentar untuk Issue #13**:
+- **Keputusan**: Teknik yang diterapkan/didokumentasikan di PDC-7:
+  1. **Single machine** — app offline tanpa server hosted dan PDC-7 hanya infrastruktur job
+     lokal, sehingga tidak ada mesin lain untuk dikoordinasi. Justifikasi ditulis di dokumen
+     modul.
+  2. **Single-writer + WAL mode di SQLite** — sudah aktif lewat `app/db.py`
+     (`get_connection()` menjalankan `PRAGMA journal_mode=WAL`) dan semua operasi tulis
+     `app/jobs/manager.py` buka-tutup koneksi per operasi (tidak menyimpan state di memori).
 
-> Selamat siang Pak/Bu, kami dari Kelompok 7 (PDC-7 — Job & Progress Infrastruktur). Di
-> SPEC.md §8 ada 4 teknik PDC wajib: process pool/data parallelism, single machine, FTS5
-> indexing, dan single-writer + WAL mode di SQLite. Untuk modul PDC-7 yang merupakan
-> infrastruktur job/antrean (bukan ingest/render media atau search), bagaimana arahan
-> penerapan keempat teknik ini? Apakah cukup kami terapkan dan dokumentasikan teknik yang
-> relevan (single-writer + WAL mode, single machine) beserta alasan kenapa process pool/FTS5
-> tidak menjadi bagian modul ini, atau ada hal lain yang perlu kami terapkan? Terima kasih.
+  Teknik yang **tidak** diterapkan di PDC-7:
+  - **Process pool / data parallelism** — tidak ada kerja CPU-heavy (hashing, generate
+    thumbnail, render) di modul ini; itu tanggung jawab modul pemakai (PDC-2/PDC-3). Worker
+    job berjalan di process/thread milik modul pemanggil.
+  - **FTS5 indexing** — tidak ada fitur pencarian di PDC-7; pencarian/indexing milik PDC-4.
+- **Alasan**: PDC-7 murni infrastruktur state job/progress. Memaksakan process pool atau FTS5
+  tidak relevan dan hanya menambah kompleksitas tanpa manfaat; dua teknik yang relevan sudah
+  terpenuhi.
+- **Bukti**: `apps/backend/app/db.py` (`PRAGMA journal_mode=WAL`), `apps/backend/app/jobs/manager.py`
+  (single-writer per operasi); jawaban dosen 2026-12-25.
 
 ## D-003 — Isolasi tabel `jobs`
 
@@ -186,5 +197,4 @@ tanggal, topik, status, keputusan/alasan, link bukti (issue/komentar/PR).
 
 ## Pertanyaan teknis terbuka
 
-Tidak ada pertanyaan teknis terbuka. Yang masih menunggu: konfirmasi lanjutan D-002 (teknik
-PDC §8, sedang diproses).
+Tidak ada pertanyaan teknis terbuka.

@@ -22,7 +22,7 @@ mencentang tanpa link bukti.
 
 | Tanggal | Topik | Status | PIC | Tindak lanjut |
 |---|---|---|---|---|
-| 2026-12-22 | D-002 (teknik PDC §8) | On progress | Tim / dosen | Menunggu konfirmasi lanjutan |
+| 2026-12-22 | D-002 (teknik PDC §8) | Selesai | Tim / dosen | Diterima (2026-12-25): terapkan teknik relevan — single machine + single-writer/WAL; process pool/FTS5 tidak relevan untuk PDC-7 |
 
 ## Checklist bukti DoD (Issue #13)
 

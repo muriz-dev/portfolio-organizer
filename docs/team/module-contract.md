@@ -118,7 +118,24 @@ app.include_router(jobs_router)
 Dikerjakan di sub-branch pemilik T4 (Arsya), diumumkan di Issue #13, tanpa mengubah router
 modul lain.
 
-## 8. Proses perubahan kontrak
+## 8. Teknik PDC wajib §8 yang relevan (D-002)
+
+Dosen mengonfirmasi 4 teknik PDC §8 berlaku untuk semua kelompok, tetapi tiap kelompok cukup
+menerapkan teknik yang relevan. PDC-7 menerapkan:
+
+- **Single machine, bukan distributed** — app offline tanpa server hosted; PDC-7 hanya
+  infrastruktur state job lokal, tidak ada mesin lain untuk dikoordinasi.
+- **Single-writer + WAL mode di SQLite** — `app/db.py` menjalankan
+  `PRAGMA journal_mode=WAL`; semua operasi tulis `app/jobs/manager.py` buka-tutup koneksi per
+  operasi, tidak menyimpan state di memori.
+
+Tidak diterapkan di PDC-7:
+
+- **Process pool / data parallelism** — tidak ada kerja CPU-heavy (hashing, thumbnail, render)
+  di modul ini; worker job berjalan di process/thread milik modul pemanggil (PDC-2/PDC-3).
+- **FTS5 indexing** — tidak ada fitur pencarian di PDC-7; pencarian/indexing milik PDC-4.
+
+## 9. Proses perubahan kontrak
 
 Kontrak ini disimpan di `docs/team/` untuk koordinasi internal dan modul pemakai. Perubahan
 yang memengaruhi pemakai diumumkan lewat komentar di Issue #13 dan Issue modul terkait.
