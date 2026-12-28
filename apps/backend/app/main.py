@@ -8,11 +8,13 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from app.routers import activities, portfolios
+from app.jobs.router import router as jobs_router
 
 app = FastAPI(title="Portfolio Organizer — Backend", version="0.1.0")
 
 app.include_router(activities.router)
 app.include_router(portfolios.router)
+app.include_router(jobs_router)
 # TODO (modul lain): daftarkan router modulmu di sini kalau bikin router baru,
 # contoh: dari app.search import router sebagai search_router, lalu app.include_router(search_router)
 
