@@ -44,6 +44,15 @@
 - Escalation: pertanyaan/blob tentang kontrak ditulis sebagai komentar di
   [Issue #13](https://github.com/drestanto/portfolio-organizer/issues/13), bukan chat pribadi.
 
+### Kontak PIC modul pemakai
+
+| Modul | PIC | Kontak | Status konfirmasi kontrak |
+|---|---|---|---|
+| PDC-2 (ingest) | TBD | TBD | Belum |
+| PDC-6 (export PDF) | TBD | TBD | Belum |
+| PDC-8 (export package) | Billy | 083897979495 | Belum |
+| PDC-9 (import package) | Dimas | 089528701002 | Belum |
+
 ## Modul yang dikerjakan
 
 **PDC-7 — Job & Progress Infrastruktur**
