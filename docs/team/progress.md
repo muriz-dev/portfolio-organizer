@@ -23,6 +23,7 @@ mencentang tanpa link bukti.
 | Tanggal | Topik | Status | PIC | Tindak lanjut |
 |---|---|---|---|---|
 | 2026-12-22 | D-002 (teknik PDC §8) | Selesai | Tim / dosen | Diterima (2026-12-25): terapkan teknik relevan — single machine + single-writer/WAL; process pool/FTS5 tidak relevan untuk PDC-7 |
+| 2026-12-28 | D-014: status job `package_import` saat PDC-9 swap `library.db` | Terbuka — usulan, menunggu diskusi | Rizki | Bahas di Issue #13 + Issue PDC-9; usul snapshot row job sebelum swap + restore setelah swap via helper `manager.py` (nama placeholder) |
 
 ## Checklist bukti DoD (Issue #13)
 
