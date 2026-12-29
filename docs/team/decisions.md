@@ -195,6 +195,38 @@ tanggal, topik, status, keputusan/alasan, link bukti (issue/komentar/PR).
   admin. Konflik kecil di `plan.md`/`progress.md` cukup dihindari dengan hanya menyentuh
   baris task sendiri dan append satu baris di log koordinasi.
 
+## D-014 — Menjaga status job `package_import` saat PDC-9 swap `library.db`
+
+- **Tanggal**: 2026-12-28
+- **Status**: Usulan — menunggu diskusi di Issue #13 dan Issue PDC-9
+- **Masukan PDC-9**: PDC-9 membuat fallback in-memory di `job_adapter.py` dengan 8 nama
+  fungsi yang sama seperti `app/jobs/manager.py` (`create_job`, `update_progress`,
+  `mark_completed`, `mark_failed`, `mark_cancelled`, `get_job`, `request_cancel`,
+  `is_cancel_requested`) dan meminta dikabari kalau ada perubahan nama/signature serta
+  masukan soal menjaga status job setelah `library.db` di-swap.
+- **Gap**: tabel `jobs` disimpan di `library.db` yang sama (`app/db.py` → `DB_PATH`). Job
+  `package_import` (PDC-9) menukar `library.db` lama dengan snapshot dari package saat swap.
+  Tanpa penanganan khusus, row job `package_import` ikut hilang: `GET /jobs/{job_id}` jadi
+  404 setelah swap, dan `mark_completed`/`mark_failed`/`mark_cancelled` setelah swap hanya
+  `UPDATE` 0 row (no-op, tanpa error). Fallback in-memory PDC-9 tidak menutup gap ini selama
+  router PDC-7 membaca tabel `jobs` di SQLite.
+- **Usulan**: snapshot row job yang sedang berjalan (kolom `jobs`, termasuk
+  `cancel_requested`) sebelum swap, lalu tulis balik row yang sama (`job_id` sama) ke
+  `library.db` baru setelah swap sukses. Karena kontrak melarang modul lain menulis SQL ke
+  tabel `jobs` (D-003/`module-contract.md` §2), helper-nya disediakan PDC-7 di
+  `manager.py` — nama placeholder `export_job(job_id)` / `restore_job(snapshot)`, belum
+  diputuskan. Setelah restore, worker PDC-9 tetap mengecek `is_cancel_requested(job_id)`
+  sebelum lanjut (cancel yang sudah diminta harus dihormati, bukan langsung swap). Catatan
+  teknis untuk swap: karena SQLite WAL, pastikan checkpoint (`wal_checkpoint(TRUNCATE)`)
+  dan tangani file `-wal`/`-shm` sebelum memindahkan `library.db`.
+- **Alasan**: status job harus bertahan melewati swap supaya kontrak polling `GET
+  /jobs/{id}` (SPEC.md §6) tetap berlaku sampai job `completed`; hanya row job yang
+  dipertahankan, data lama tetap diganti penuh sesuai SPEC.md §5.
+- **Bukti/confidence**: gap terverifikasi dari `app/db.py` (`DB_PATH = DATA_DIR /
+  "library.db"`, `PRAGMA journal_mode=WAL`) dan `app/jobs/schema.py` (tabel `jobs` di DB
+  yang sama); arah solusi confidence tinggi, nama/signature helper belum diputuskan.
+
 ## Pertanyaan teknis terbuka
 
-Tidak ada pertanyaan teknis terbuka.
+- D-014: mekanisme menjaga status job `package_import` saat PDC-9 swap `library.db` —
+  menunggu diskusi di Issue #13 dan Issue PDC-9.
