@@ -49,7 +49,7 @@
 | Modul | PIC | Kontak | Status konfirmasi kontrak |
 |---|---|---|---|
 | PDC-2 (ingest) | TBD | TBD | Belum |
-| PDC-6 (export PDF) | TBD | TBD | Belum |
+| PDC-6 (export PDF) | Hafiz | 082123568202 | Belum |
 | PDC-8 (export package) | Billy | 083897979495 | Belum |
 | PDC-9 (import package) | Dimas | 089528701002 | Belum |
 
