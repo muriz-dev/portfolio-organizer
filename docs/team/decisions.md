@@ -197,8 +197,8 @@ tanggal, topik, status, keputusan/alasan, link bukti (issue/komentar/PR).
 
 ## D-014 — Menjaga status job `package_import` saat PDC-9 swap `library.db`
 
-- **Tanggal**: 2026-12-28
-- **Status**: Usulan — menunggu diskusi di Issue #13 dan Issue PDC-9
+- **Tanggal**: 2026-12-28, disepakati 2026-12-30
+- **Status**: Diterima — PDC-9 setuju semua (Issue #15, 2026-12-30)
 - **Masukan PDC-9**: PDC-9 membuat fallback in-memory di `job_adapter.py` dengan 8 nama
   fungsi yang sama seperti `app/jobs/manager.py` (`create_job`, `update_progress`,
   `mark_completed`, `mark_failed`, `mark_cancelled`, `get_job`, `request_cancel`,
@@ -219,14 +219,27 @@ tanggal, topik, status, keputusan/alasan, link bukti (issue/komentar/PR).
   sebelum lanjut (cancel yang sudah diminta harus dihormati, bukan langsung swap). Catatan
   teknis untuk swap: karena SQLite WAL, pastikan checkpoint (`wal_checkpoint(TRUNCATE)`)
   dan tangani file `-wal`/`-shm` sebelum memindahkan `library.db`.
+- **Kesepakatan final (2026-12-30, PDC-9 di Issue #15)**:
+  1. Helper final di `app/jobs/manager.py`: `export_job(job_id) -> dict` (snapshot raw row
+     semua kolom, `KeyError` untuk id tak dikenal) dan `restore_job(snapshot: dict) -> None`
+     (`INSERT OR REPLACE` + `init_jobs_table()`), diimplementasikan di PR #12.
+  2. Tidak perlu fallback in-memory di router; PDC-9 menjalankan urutan
+     `is_cancel_requested()` → `export_job()` → `swap_in()` → segera `restore_job()`
+     (rename folder hitungan ms; swap gagal otomatis rollback ke DB lama).
+  3. PDC-9 sudah menerapkan `wal_checkpoint(TRUNCATE)` + `conn.close()` sebelum rename di
+     `swap_fs.py`, plus retry & rollback.
+  4. `restore_job()` selalu dipanggil sebelum `mark_completed`/`mark_failed`/`mark_cancelled`,
+     jadi update setelah swap tidak menjadi no-op.
 - **Alasan**: status job harus bertahan melewati swap supaya kontrak polling `GET
   /jobs/{id}` (SPEC.md §6) tetap berlaku sampai job `completed`; hanya row job yang
   dipertahankan, data lama tetap diganti penuh sesuai SPEC.md §5.
 - **Bukti/confidence**: gap terverifikasi dari `app/db.py` (`DB_PATH = DATA_DIR /
   "library.db"`, `PRAGMA journal_mode=WAL`) dan `app/jobs/schema.py` (tabel `jobs` di DB
-  yang sama); arah solusi confidence tinggi, nama/signature helper belum diputuskan.
+  yang sama); kesepakatan PDC-9:
+  https://github.com/drestanto/portfolio-organizer/issues/15#issuecomment-8218674612 ;
+  implementasi helper + test:
+  https://github.com/muriz-dev/portfolio-organizer/pull/12 (commit `9d0a9ac`).
 
 ## Pertanyaan teknis terbuka
 
-- D-014: mekanisme menjaga status job `package_import` saat PDC-9 swap `library.db` —
-  menunggu diskusi di Issue #13 dan Issue PDC-9.
+- Tidak ada saat ini — D-014 sudah diterima (2026-12-30).
