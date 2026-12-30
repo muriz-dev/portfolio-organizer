@@ -15,7 +15,7 @@ mencentang tanpa link bukti.
 | T5b | Test endpoint & skenario job | Deni | Belum | — | — |
 | T6 | Integrasi & koordinasi pemakai | Arsya | Belum | — | — |
 | T7 | Bukti DoD & koordinasi Issue | Rizki | Belum | — | — |
-| T8 | PR akhir ke upstream | Rizki | Belum | — | — |
+| T8 | PR akhir ke upstream | Rizki | Draft PR dibuka | [PR #19](https://github.com/drestanto/portfolio-organizer/pull/19) (`pdc-7-pr`, `611cefe`) | Menunggu bukti DoD + refleksi sebelum ready |
 | T9 | Refleksi individu | Semua | Belum | — | — |
 | T10 | Helper swap `library.db` (D-014) | Rizki | Selesai — merged di `pdc-7` via PR #12 | `9d0a9ac` (`export_job`/`restore_job` + test) | — |
 
@@ -53,3 +53,4 @@ mencentang tanpa link bukti.
 | 2026-12-28 | T4 merged | PR #6 (`[T4 / D-010] Registrasi router di app/main.py`) di-merge ke `pdc-7` (`cdcc4ee`) | Rizki | https://github.com/muriz-dev/portfolio-organizer/pull/6 |
 | 2026-12-29 | D-014 draft merged | PR #9 (`[PDC-7] Record D-014 draft: preserve package_import job across library.db swap`) di-approve GhazaliPHLX lalu di-merge ke `pdc-7` (`700d3b2`); catatan review non-blocking (jendela swap, swap file saat koneksi hidup, `update_progress` no-op) ditambahkan sebagai komentar PR | Rizki | https://github.com/muriz-dev/portfolio-organizer/pull/9 |
 | 2026-12-30 | D-014 diterima & helper | PDC-9 setuju semua di Issue #15 ([komentar](https://github.com/drestanto/portfolio-organizer/issues/15#issuecomment-8218674612)); `export_job`/`restore_job` + test ditambahkan di `manager.py`, kontrak diperbarui; D-014 jadi Diterima | Rizki | https://github.com/muriz-dev/portfolio-organizer/pull/12 |
+| 2026-12-30 | PR akhir ke upstream (draft) | PR #19 (`[PDC-7] Job & Progress Infrastructure`) dibuka sebagai draft dari branch bersih `pdc-7-pr` (berbasis `upstream/main` + 5 file modul, tanpa `docs/team`), body `Closes #13`; test backend 21 passed | Rizki | https://github.com/drestanto/portfolio-organizer/pull/19 |
