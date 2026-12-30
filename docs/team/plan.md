@@ -39,7 +39,7 @@ tanggal resmi dan reminder:
 | T5b | Test endpoint & skenario job | GET/POST, 404, cancel flag, partial failure, cleanup; isolasi `PORTFOLIO_DATA_DIR`; `timing_report.md` | T4 | Deni Trio Saputra | Belum |
 | T6 | Integrasi & koordinasi pemakai | Minimal PDC-2 atau PDC-6 memakai PDC-7 nyata; bagikan & pastikan konfirmasi kontrak ke PDC-2/6/8/9; catat PIC tiap modul pemakai; jadwalkan/cek integrasi + cancel & cleanup | T4, T5a, T5b | Muhammad Arsya Nurafi | Belum |
 | T7 | Bukti DoD & koordinasi Issue | Kumpulkan screenshot/log tiap poin DoD dari pemilik task; tempel di Issue #13; siapkan contoh endpoint untuk PDC-11 (tanpa mengubah `docs/api/`) | T6 | Muhamad Rizki | Belum |
-| T8 | PR akhir ke upstream | Buka/pantau PR `muriz-dev:pdc-7` → `drestanto/portfolio-organizer:main`; body `Closes #13`; sinkron upstream | T7 | Muhamad Rizki | Belum |
+| T8 | PR akhir ke upstream | Buka/pantau PR `muriz-dev:pdc-7` → `drestanto/portfolio-organizer:main`; body `Closes #13`; sinkron upstream | T7 | Muhamad Rizki | Draft PR dibuka — PR #19 (branch bersih `pdc-7-pr`, tanpa `docs/team`) |
 | T9 | Refleksi individu | Tiap anggota posting komentar terpisah di Issue #13 sesuai SPEC §12 | M5 | Semua anggota | Belum |
 | T10 | Helper swap `library.db` (D-014) | `export_job(job_id)` + `restore_job(snapshot)` di `manager.py`, test `test_jobs_d014.py`, update `module-contract.md`; disepakati PDC-9 di Issue #15 | T3 | Muhamad Rizki | Selesai — merged di `pdc-7` via PR #12 (`9d0a9ac`) |
 
