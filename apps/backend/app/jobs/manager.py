@@ -112,3 +112,41 @@ def is_cancel_requested(job_id: str) -> bool:
     finally:
         conn.close()
     return bool(row and row[0])
+
+
+def export_job(job_id: str) -> dict:
+    """D-014: snapshot row job apa adanya (semua kolom, termasuk cancel_requested) sebelum
+    library.db di-swap. Snapshot opaque: hanya untuk diteruskan ke restore_job()."""
+    conn = _get_conn()
+    try:
+        row = conn.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone()
+    finally:
+        conn.close()
+    if not row:
+        raise KeyError(job_id)  # D-005: konsisten dengan get_job/request_cancel
+    return dict(row)
+
+
+def restore_job(snapshot: dict) -> None:
+    """D-014: tulis balik snapshot export_job() ke library.db yang baru setelah swap.
+    init_jobs_table() pastikan tabel jobs sudah ada di DB baru."""
+    conn = _get_conn()
+    try:
+        conn.execute(
+            "INSERT OR REPLACE INTO jobs "
+            "(id, type, status, progress, result, error, cancel_requested, created_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                snapshot["id"],
+                snapshot["type"],
+                snapshot.get("status", "queued"),
+                snapshot.get("progress", 0),
+                snapshot.get("result"),
+                snapshot.get("error"),
+                snapshot.get("cancel_requested", 0),
+                snapshot["created_at"],
+            ),
+        )
+        conn.commit()
+    finally:
+        conn.close()
