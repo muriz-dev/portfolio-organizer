@@ -23,7 +23,7 @@ Kalau isi dokumen internal bertentangan dengan sumber resmi, **sumber resmi yang
 | [`plan.md`](./plan.md) | Task breakdown per komponen + milestone M0–M6 | Pemilik disetujui; tanggal milestone dikosongkan + deadline/reminder |
 | [`progress.md`](./progress.md) | Papan status, blocker, checklist bukti DoD, log koordinasi | Diisi saat kerja |
 | [`module-contract.md`](./module-contract.md) | Kontrak publik PDC-7 untuk modul pemakai | Disepakati tim |
-| [`decisions.md`](./decisions.md) | Log keputusan tim | D-001–D-013 diterima |
+| [`decisions.md`](./decisions.md) | Log keputusan tim | D-001–D-014 diterima |
 | [`reflections/`](./reflections/) | Template/draft refleksi individu tiap anggota | Draft siap, isi nanti |
 
 ## Identitas singkat

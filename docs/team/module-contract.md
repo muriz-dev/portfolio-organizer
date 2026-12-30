@@ -1,7 +1,8 @@
 # Kontrak Publik PDC-7 — Job & Progress Infrastruktur
 
-**Status: DISEPAKATI TIM** (implementasi belum selesai). Kontrak resmi tetap Issue #13 +
-`SPEC.md` §6. Ringkasan keputusan: `decisions.md` D-003–D-010.
+**Status: DISEPAKATI TIM** (implementasi core T2–T4 + helper D-014 selesai; test T5
+menyusul). Kontrak resmi tetap Issue #13 + `SPEC.md` §6. Ringkasan keputusan:
+`decisions.md` D-003–D-010, D-014.
 
 ## 1. Tujuan
 
@@ -24,6 +25,8 @@ Modul pemakai cukup import dari `app.jobs.manager`:
 | `get_job(job_id)` | `dict` | Ambil job; `result`/`error` sudah di-parse dari JSON; `KeyError` kalau tidak ada |
 | `request_cancel(job_id)` | `None` | Set flag `cancel_requested = 1` untuk job aktif; `KeyError` kalau job tidak ada; job terminal tidak diubah (D-008) |
 | `is_cancel_requested(job_id)` | `bool` | Dipanggil berkala oleh worker |
+| `export_job(job_id)` | `dict` | D-014: snapshot raw row job (semua kolom, termasuk `cancel_requested`) sebelum swap `library.db`; `KeyError` kalau tidak ada. Opaque — hanya diteruskan ke `restore_job` |
+| `restore_job(snapshot)` | `None` | D-014: tulis balik snapshot ke `library.db` baru (`INSERT OR REPLACE` + `init_jobs_table()`); panggil segera setelah swap, sebelum `mark_*` |
 
 > Catatan: modul pemakai tidak boleh menulis SQL ke tabel `jobs` langsung.
 
@@ -95,6 +98,16 @@ Format error standar (SPEC §6):
   `{"status": "cancel_requested"}`.
 - Cancel pada job terminal tidak mengubah state/flag; response
   `{"status": "job_already_finished", "job_status": "<status>"}`.
+
+### Swap `library.db` (D-014)
+
+Khusus PDC-9 (`package_import`) yang menukar `library.db` saat job masih berjalan:
+
+1. Sebelum swap: `snapshot = export_job(job_id)` (setelah cek `is_cancel_requested()`).
+2. Tutup koneksi SQLite + `PRAGMA wal_checkpoint(TRUNCATE)` (tangani `-wal`/`-shm`), lalu swap.
+3. Segera setelah swap sukses: `restore_job(snapshot)` — sebelum
+   `mark_completed`/`mark_failed`/`mark_cancelled`.
+4. Tidak ada fallback in-memory di router; kalau swap gagal, rollback ke DB lama.
 
 ## 6. Cara pakai oleh modul pemakai (ringkas)
 

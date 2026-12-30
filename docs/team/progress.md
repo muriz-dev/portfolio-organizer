@@ -17,13 +17,14 @@ mencentang tanpa link bukti.
 | T7 | Bukti DoD & koordinasi Issue | Rizki | Belum | — | — |
 | T8 | PR akhir ke upstream | Rizki | Belum | — | — |
 | T9 | Refleksi individu | Semua | Belum | — | — |
+| T10 | Helper swap `library.db` (D-014) | Rizki | Selesai — merged di `pdc-7` via PR #12 | `9d0a9ac` (`export_job`/`restore_job` + test) | — |
 
 ## Blocker / pertanyaan terbuka
 
 | Tanggal | Topik | Status | PIC | Tindak lanjut |
 |---|---|---|---|---|
 | 2026-12-22 | D-002 (teknik PDC §8) | Selesai | Tim / dosen | Diterima (2026-12-25): terapkan teknik relevan — single machine + single-writer/WAL; process pool/FTS5 tidak relevan untuk PDC-7 |
-| 2026-12-28 | D-014: status job `package_import` saat PDC-9 swap `library.db` | Terbuka — usulan, menunggu diskusi | Rizki | Bahas di Issue #13 + Issue PDC-9; usul snapshot row job sebelum swap + restore setelah swap via helper `manager.py` (nama placeholder) |
+| 2026-12-28 | D-014: status job `package_import` saat PDC-9 swap `library.db` | Selesai — disepakati PDC-9 di Issue #15 (2026-12-30) | Rizki | PDC-9 setuju semua; helper final `export_job(job_id)` + `restore_job(snapshot)` diimplementasikan + test + kontrak diperbarui (PR #12); lihat [komentar PDC-9](https://github.com/drestanto/portfolio-organizer/issues/15#issuecomment-8218674612) |
 
 ## Checklist bukti DoD (Issue #13)
 
@@ -51,3 +52,4 @@ mencentang tanpa link bukti.
 | 2026-12-28 | T4 perbaikan review | `router.py` cancel tidak lagi memanggil `mark_cancelled` (cukup `cancel_requested=1`, worker yang menandai `cancelled`); PR #6 diperbarui | Rizki | https://github.com/muriz-dev/portfolio-organizer/pull/6 |
 | 2026-12-28 | T4 merged | PR #6 (`[T4 / D-010] Registrasi router di app/main.py`) di-merge ke `pdc-7` (`cdcc4ee`) | Rizki | https://github.com/muriz-dev/portfolio-organizer/pull/6 |
 | 2026-12-29 | D-014 draft merged | PR #9 (`[PDC-7] Record D-014 draft: preserve package_import job across library.db swap`) di-approve GhazaliPHLX lalu di-merge ke `pdc-7` (`700d3b2`); catatan review non-blocking (jendela swap, swap file saat koneksi hidup, `update_progress` no-op) ditambahkan sebagai komentar PR | Rizki | https://github.com/muriz-dev/portfolio-organizer/pull/9 |
+| 2026-12-30 | D-014 diterima & helper | PDC-9 setuju semua di Issue #15 ([komentar](https://github.com/drestanto/portfolio-organizer/issues/15#issuecomment-8218674612)); `export_job`/`restore_job` + test ditambahkan di `manager.py`, kontrak diperbarui; D-014 jadi Diterima | Rizki | https://github.com/muriz-dev/portfolio-organizer/pull/12 |

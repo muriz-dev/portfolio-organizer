@@ -41,6 +41,7 @@ tanggal resmi dan reminder:
 | T7 | Bukti DoD & koordinasi Issue | Kumpulkan screenshot/log tiap poin DoD dari pemilik task; tempel di Issue #13; siapkan contoh endpoint untuk PDC-11 (tanpa mengubah `docs/api/`) | T6 | Muhamad Rizki | Belum |
 | T8 | PR akhir ke upstream | Buka/pantau PR `muriz-dev:pdc-7` → `drestanto/portfolio-organizer:main`; body `Closes #13`; sinkron upstream | T7 | Muhamad Rizki | Belum |
 | T9 | Refleksi individu | Tiap anggota posting komentar terpisah di Issue #13 sesuai SPEC §12 | M5 | Semua anggota | Belum |
+| T10 | Helper swap `library.db` (D-014) | `export_job(job_id)` + `restore_job(snapshot)` di `manager.py`, test `test_jobs_d014.py`, update `module-contract.md`; disepakati PDC-9 di Issue #15 | T3 | Muhamad Rizki | Selesai — merged di `pdc-7` via PR #12 (`9d0a9ac`) |
 
 ## Definition of ready (sebelum task mulai)
 
