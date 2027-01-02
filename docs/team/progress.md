@@ -11,7 +11,7 @@ mencentang tanpa link bukti.
 | T2 | Tabel `jobs` & inisialisasi | Rizki | Selesai — merged di `pdc-7` via PR #1 | `75ef57f` (`app/jobs/schema.py`), merge `73d8bd1` | — |
 | T3 | `manager.py` | Akbar | Selesai — merged di `pdc-7` via PR#2 | `fdeb33c` (`app/jobs/manager.py`), merge `a07d819` | — |
 | T4 | `router.py` + registrasi | Arsya | Selesai — merged di `pdc-7` via PR #6 | `3fb1b89` (`app/jobs/router.py`), merge `cdcc4ee` | — |
-| T5a | Test unit `manager.py` | Zuli | Belum | — | — |
+| T5a | Test unit `manager.py` | Zuli | Menunggu review | [`3f2493e`](https://github.com/muriz-dev/portfolio-organizer/commit/3f2493e2a332d9cd87fdcf371ed0f75ad01a4857) (8 tes lulus) | — |
 | T5b | Test endpoint & skenario job | Deni | Belum | — | — |
 | T6 | Integrasi & koordinasi pemakai | Arsya | Belum | — | — |
 | T7 | Bukti DoD & koordinasi Issue | Rizki | Belum | — | — |
